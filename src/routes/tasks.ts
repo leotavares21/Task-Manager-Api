@@ -29,7 +29,7 @@ export async function taskRoutes(app: FastifyInstance) {
     return reply.status(201).send({ task });
   });
 
-  // 3. Alternar/Atualizar uma tarefa por ID
+  // 1. Atualizar título ou status de uma tarefa
   app.patch("/tasks/:id", async (request, reply) => {
     const { id } = taskIdParamSchema.parse(request.params);
     const body = updateTaskSchema.parse(request.body);
@@ -40,7 +40,7 @@ export async function taskRoutes(app: FastifyInstance) {
       return reply.status(404).send({ message: "Tarefa não encontrada" });
     }
 
-    // Removemos chaves que vieram como undefined para não conflitar com exactOptionalPropertyTypes
+    // Remove chaves undefined para compatibilidade
     const data = Object.fromEntries(
       Object.entries(body).filter(([_, value]) => value !== undefined),
     );
@@ -53,7 +53,7 @@ export async function taskRoutes(app: FastifyInstance) {
     return { task: updatedTask };
   });
 
-  // 4. Deletar uma tarefa por ID
+  // 2. Deletar uma tarefa por ID
   app.delete("/tasks/:id", async (request, reply) => {
     const { id } = taskIdParamSchema.parse(request.params);
 
