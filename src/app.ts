@@ -7,7 +7,10 @@ export function buildApp() {
   const app = Fastify();
 
   app.register(cors, {
-    origin: "http://localhost:3000",
+    origin: [
+      "http://localhost:3000",
+      "https://task-manager-app-ebon-three.vercel.app",
+    ],
     methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
   });
 
