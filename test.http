@@ -1,0 +1,10 @@
+### Creating a new task
+# POST http://localhost:3333/tasks
+# Content-Type: application/json
+
+# {
+#   "title": "Minha primeira tarefa no PostgreSQL",
+#   "priority": "HIGH"
+# }
+
+GET http://localhost:3333/tasks
